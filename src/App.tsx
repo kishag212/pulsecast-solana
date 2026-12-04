@@ -56,6 +56,7 @@ function App() {
   const [tradeError, setTradeError] = useState<string | null>(null);
   const [signature, setSignature] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const gasReady = (balances?.sol ?? 0) >= 0.0005;
 
   const loadMarkets = useCallback(async () => {
     if (!client || MARKETS.length === 0) return;
@@ -117,6 +118,13 @@ function App() {
     }
   }
 
+  async function copyWallet() {
+    if (!publicKey) return;
+    await navigator.clipboard.writeText(publicKey.toBase58());
+    setCopied("wallet");
+    window.setTimeout(() => setCopied(null), 1600);
+  }
+
   function openTrade(market: ChainMarket, side: "yes" | "no") {
     setAmount(10);
     setTradeStatus("idle");
@@ -126,7 +134,7 @@ function App() {
   }
 
   const walletLabel = status === "ready"
-    ? `${balances?.usdc.toFixed(0) ?? "—"} mUSDC`
+    ? `${balances?.usdc.toFixed(0) ?? "—"} mUSDC${gasReady ? "" : " · gas needed"}`
     : status === "error"
       ? "Faucet paused"
       : "Setting up wallet";
@@ -203,10 +211,10 @@ function App() {
                     </div>
 
                     <div className="trade-buttons">
-                      <button className="yes-button" type="button" onClick={() => openTrade(market, "yes")} disabled={!market.account || status !== "ready"}>
+                      <button className="yes-button" type="button" onClick={() => openTrade(market, "yes")} disabled={!market.account || status !== "ready" || !gasReady}>
                         Buy YES <span>{yes}¢</span>
                       </button>
-                      <button className="no-button" type="button" onClick={() => openTrade(market, "no")} disabled={!market.account || status !== "ready"}>
+                      <button className="no-button" type="button" onClick={() => openTrade(market, "no")} disabled={!market.account || status !== "ready" || !gasReady}>
                         Buy NO <span>{no}¢</span>
                       </button>
                     </div>
@@ -220,6 +228,22 @@ function App() {
                   </article>
                 );
               })}
+            </div>
+          )}
+
+          {status === "ready" && !gasReady && publicKey && (
+            <div className="gas-banner" role="status">
+              <div>
+                <strong>Devnet gas reserve is recharging</strong>
+                <p>Your 1,000 mUSDC is ready. Add a small amount of devnet SOL to enable trades while the PREDICT faucet's gas reserve is depleted.</p>
+              </div>
+              <div className="gas-actions">
+                <button type="button" onClick={() => void copyWallet()}>
+                  {copied === "wallet" ? <Check size={16} /> : <Copy size={16} />}
+                  {copied === "wallet" ? "Address copied" : "Copy wallet address"}
+                </button>
+                <a href="https://faucet.solana.com" target="_blank" rel="noreferrer">Open SOL faucet <ExternalLink size={14} /></a>
+              </div>
             </div>
           )}
 

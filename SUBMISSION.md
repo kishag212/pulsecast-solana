@@ -38,5 +38,6 @@ PulseCast cannot function without the pm-AMM. It uses the protocol as its live m
 ## Links
 
 - Live app: https://pulsecast-solana.kishag212.chatgpt.site
+- Source: https://github.com/kishag212/pulsecast-solana
 - Protocol: https://predict-pm-amm.dev
 - Program: https://solscan.io/account/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet

@@ -4,6 +4,9 @@ PulseCast is a frictionless discovery and trading layer for prediction markets o
 
 Built for the [Solana Perps and Prediction Markets Hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) and the **Best use of the pm-AMM by PREDICT** sponsor bounty.
 
+Live app: <https://pulsecast-solana.kishag212.chatgpt.site><br>
+Public source: <https://github.com/kishag212/pulsecast-solana>
+
 ## Why it exists
 
 Prediction markets make collective conviction legible, but the first trade usually starts with wallet setup, network switching, token faucets, and unfamiliar trading screens. PulseCast compresses that funnel into a shareable market card and a single confirmation.

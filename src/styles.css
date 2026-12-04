@@ -82,6 +82,12 @@ main { position: relative; z-index: 1; }
 .card-meta span, .card-meta a { display: inline-flex; align-items: center; gap: 6px; }
 .card-meta a:hover { color: var(--lime); }
 .empty-state { min-height: 280px; display: grid; place-items: center; gap: 10px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); }
+.gas-banner { margin-top: 16px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid rgba(255,195,147,.24); border-radius: 14px; background: rgba(255,195,147,.055); }
+.gas-banner strong { color: #ffd1ae; font-size: .9rem; }
+.gas-banner p { margin: 5px 0 0; max-width: 660px; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.gas-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.gas-actions button, .gas-actions a { min-height: 40px; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); font-size: .76rem; font-weight: 700; cursor: pointer; }
+.gas-actions a { color: #ffd1ae; }
 
 .how-it-works { padding-top: 115px; }
 .centered { display: block; text-align: center; }
@@ -149,5 +155,7 @@ footer > span { text-align: right; }
   .refresh-note { display: none; }
   .pmamm-story { width: min(100% - 28px, 1080px); padding: 28px; margin-bottom: 80px; }
   .trade-modal { padding: 24px 20px; }
+  .gas-banner, .gas-actions { align-items: stretch; flex-direction: column; }
+  .gas-actions button, .gas-actions a { justify-content: center; }
   footer { width: min(100% - 28px, 1180px); }
 }
