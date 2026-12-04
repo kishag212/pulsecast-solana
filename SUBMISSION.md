@@ -35,6 +35,13 @@ Prediction markets are becoming a mainstream information primitive, while Solana
 
 PulseCast cannot function without the pm-AMM. It uses the protocol as its live market inventory, price discovery system, outcome-token issuer, swap engine, and settlement layer. This is a product on top of the protocol—not a side widget or mock integration.
 
+## Verified on-chain result
+
+The production app completed a 5 mUSDC `usdcToYes` swap on the live hackathon-submissions market. The trade moved YES from 62% to 66%, increased the market's observed action count from 1 to 2, and reduced the demo wallet balance from 2,000 to 1,995 mUSDC.
+
+- Transaction: https://solscan.io/tx/9whXbChFxYLQwqRgNwHgM4ueRf5YZeB3xdMjgAPoZyuiTGhPtXRVFnVxPDvwWPhgy1HVhsqqgYW8D5FxCFX13kU?cluster=devnet
+- Market: https://solscan.io/account/FRaSd1ytpi5WDZDvQ4yc6VZ9zMnefkzn4cdAXpS3qBDB?cluster=devnet
+
 ## Links
 
 - Live app: https://pulsecast-solana.kishag212.chatgpt.site

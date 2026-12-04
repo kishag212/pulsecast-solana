@@ -7,6 +7,8 @@ Built for the [Solana Perps and Prediction Markets Hackathon](https://hackathons
 Live app: <https://pulsecast-solana.kishag212.chatgpt.site><br>
 Public source: <https://github.com/kishag212/pulsecast-solana>
 
+Verified devnet trade: <https://solscan.io/tx/9whXbChFxYLQwqRgNwHgM4ueRf5YZeB3xdMjgAPoZyuiTGhPtXRVFnVxPDvwWPhgy1HVhsqqgYW8D5FxCFX13kU?cluster=devnet>
+
 ## Why it exists
 
 Prediction markets make collective conviction legible, but the first trade usually starts with wallet setup, network switching, token faucets, and unfamiliar trading screens. PulseCast compresses that funnel into a shareable market card and a single confirmation.
